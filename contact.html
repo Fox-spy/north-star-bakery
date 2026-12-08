@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>North Star Bakery | Contact and Preorders</title>
+</head>
+<body>
+
+    <header>
+        <img src="media/bakery-logo_c.png"
+             alt="North Star Bakery logo"
+             width="150">
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" aria-current="page">Contact and Preorders</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Contact and Preorders</h1>
+
+        <p>We would love to hear from you! Whether you
+           are planning a celebration or have a question
+           about our products, our team is happy to help.</p>
+
+        <section>
+            <h2>Visit Our Bakery</h2>
+
+            <address>
+                North Star Bakery<br>
+                123 Main Street<br>
+                North Star
+            </address>
+
+            <h3>Hours of Operation</h3>
+
+            <ul>
+                <li>Monday-Friday: 7 AM-5 PM</li>
+                <li>Saturday-Sunday: 8 AM-3 PM</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Preorder and Inquiry Form</h2>
+
+            <p>Please complete the form below.
+               Fields marked with an asterisk (*) are required.</p>
+
+            <form action="contact.html" method="get">
+
+                <fieldset>
+                    <legend>Contact Information</legend>
+
+                    <p>
+                        <label for="name">Full Name *</label><br>
+                        <input type="text" id="name"
+                               name="name" required
+                               minlength="2"
+                               autocomplete="name">
+                    </p>
+
+                    <p>
+                        <label for="email">Email Address *</label><br>
+                        <input type="email" id="email"
+                               name="email" required
+                               autocomplete="email">
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Request Information</legend>
+
+                    <p>
+                        <label for="request-type">Request Type *</label><br>
+                        <select id="request-type"
+                                name="request-type" required>
+                            <option value="">Select a request type</option>
+                            <option value="preorder">Preorder</option>
+                            <option value="question">General Question</option>
+                            <option value="custom-cake">Custom Cake Inquiry</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="pickup-date">Preferred Pickup Date</label><br>
+                        <input type="date" id="pickup-date"
+                               name="pickup-date">
+                    </p>
+
+                    <p>
+                        <label for="item-details">Item or Request Details *</label><br>
+                        <textarea id="item-details"
+                                  name="item-details"
+                                  rows="5" cols="35"
+                                  required></textarea>
+                    </p>
+
+                    <p>
+                        <label for="allergy-notes">Allergy or Dietary Notes (Optional)</label><br>
+                        <textarea id="allergy-notes"
+                                  name="allergy-notes"
+                                  rows="4" cols="35"></textarea>
+                    </p>
+
+                    <p>Please inform us of any food allergies
+                       or dietary concerns before placing an order.</p>
+                </fieldset>
+
+                <p>
+                    <button type="submit">Submit Request</button>
+                    <button type="reset">Clear Form</button>
+                </p>
+
+            </form>
+
+            <p>This demonstration form does not send
+               requests to the bakery.</p>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 North Star Bakery.</p>
+    </footer>
+
+</body>
+</html>

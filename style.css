@@ -178,3 +178,14 @@ button:focus-visible, a:focus-visible {
     outline: 3px solid #53664D;
     outline-offset: 3px;
 }
+/* Form validation feedback */
+.error-message {
+    color: #A32626;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 5px 0 10px;
+}
+
+[aria-invalid="true"] {
+    border: 2px solid #A32626;
+}

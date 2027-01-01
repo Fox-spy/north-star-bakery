@@ -280,3 +280,4 @@ function displayPreorderFavorites() {
 
 document.addEventListener(
     "DOMContentLoaded", displayPreorderFavorites
+    );

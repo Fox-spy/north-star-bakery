@@ -145,6 +145,20 @@ function setupFormValidation() {
             message: "Please select a request type."
         },
         {
+    id: "pickup-date",
+    check: value => {
+        if (value === "") return true;
+
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        return value >= `${year}-${month}-${day}`;
+    },
+    message: "Please select today or a future pickup date."
+},
+        {
             id: "item-details",
             check: value => value.trim().length >= 10,
             message: "Please enter at least 10 characters describing your request."
@@ -223,3 +237,46 @@ document.addEventListener("DOMContentLoaded", function () {
         localStorage.removeItem("bakeryRequestType");
     });
 });
+// Prevent past pickup dates
+document.addEventListener("DOMContentLoaded", function () {
+    const pickupDate = document.getElementById("pickup-date");
+
+    if (!pickupDate) return;
+
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    pickupDate.min = `${year}-${month}-${day}`;
+});
+// Display saved favorites on the preorder page
+function displayPreorderFavorites() {
+    const list = document.getElementById(
+        "preorder-favorites-list"
+    );
+
+    if (!list) return;
+
+    const savedFavorites = JSON.parse(
+        localStorage.getItem("bakeryFavorites") || "[]"
+    );
+
+    list.innerHTML = "";
+
+    if (savedFavorites.length === 0) {
+        const item = document.createElement("li");
+        item.textContent = "No favorites saved yet.";
+        list.appendChild(item);
+        return;
+    }
+
+    savedFavorites.forEach(product => {
+        const item = document.createElement("li");
+        item.textContent = product;
+        list.appendChild(item);
+    });
+}
+
+document.addEventListener(
+    "DOMContentLoaded", displayPreorderFavorites
